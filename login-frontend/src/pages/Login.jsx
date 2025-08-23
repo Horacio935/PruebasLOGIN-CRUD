@@ -1,24 +1,27 @@
+// Login.jsx
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation, Link } from 'react-router-dom';
 
-const API = import.meta.env.VITE_API_URL || 'http://localhost:4000/api'; // fallback por si .env no carga
+const API = import.meta.env.VITE_API_URL || 'http://localhost:4000/api';
 
 export default function Login() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [usuario, setUsuario] = useState('');
   const [contrasena, setContrasena] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
+  const successMsg = location.state?.registeredOk; // mensaje tras registrarse
+
   const handleSubmit = async (e) => {
-    e.preventDefault(); // evita submit nativo al 5173
+    e.preventDefault();
     setError(null);
 
     try {
       setLoading(true);
-      console.log('Usando API =>', API); // debe mostrar http://localhost:4000/api
 
-      const res = await fetch(`${API}/login`, {   // 👈 URL ABSOLUTA AL BACKEND
+      const res = await fetch(`${API}/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ usuario, contrasena }),
@@ -43,6 +46,7 @@ export default function Login() {
       <form onSubmit={handleSubmit} noValidate>
         <h1 className="h4 mb-3">Iniciar sesión</h1>
 
+        {successMsg && <div className="alert alert-success">{successMsg}</div>}
         {error && <div className="alert alert-danger">{error}</div>}
 
         <div className="mb-3">
@@ -66,9 +70,14 @@ export default function Login() {
           />
         </div>
 
-        <button className="btn btn-primary" type="submit" disabled={loading}>
-          {loading ? 'Ingresando…' : 'Entrar'}
-        </button>
+        <div className="d-flex align-items-center gap-3">
+          <button className="btn btn-primary" type="submit" disabled={loading}>
+            {loading ? 'Ingresando…' : 'Entrar'}
+          </button>
+          <Link className="btn btn-outline-secondary" to="/register">
+            Crear cuenta
+          </Link>
+        </div>
       </form>
     </div>
   );

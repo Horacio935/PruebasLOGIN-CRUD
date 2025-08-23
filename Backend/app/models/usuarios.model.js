@@ -5,7 +5,7 @@ import db from "../config/db.config.js";
 const Usuario = db.sequelize.define(
   "usuarios",
   {
-    id: { type: DataTypes.INTEGER, primaryKey: true, allowNull: false },
+    id: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true, allowNull: false },
     nombre: { type: DataTypes.STRING, allowNull: true },
     apellido: { type: DataTypes.STRING, allowNull: true },
     usuario: { type: DataTypes.STRING, allowNull: true },
