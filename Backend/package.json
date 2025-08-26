@@ -7,7 +7,9 @@
     "dev": "nodemon server.js",
     "start": "node server.js",
     "test": "cross-env NODE_ENV=test jasmine",
-    "test:watch": "nodemon --ext js,mjs --watch app --watch spec --exec \"npm test\""
+    "test:watch": "nodemon --ext js,mjs --watch app --watch spec --exec \"npm test\"",
+    "test:jest": "cross-env NODE_ENV=test node --experimental-vm-modules ./node_modules/jest/bin/jest.js",
+    "test:jest:watch": "npm run test:jest -- --watch"
   },
   "keywords": [],
   "author": "",
@@ -22,9 +24,11 @@
     "sequelize": "^6.37.7"
   },
   "devDependencies": {
+    "@jest/globals": "^30.0.5",
     "cross-env": "^10.0.0",
     "cypress": "^15.0.0",
     "jasmine": "^5.9.0",
+    "jest": "^30.0.5",
     "nodemon": "^3.1.10",
     "supertest": "^7.1.4"
   }
