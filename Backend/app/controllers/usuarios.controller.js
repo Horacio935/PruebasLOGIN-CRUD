@@ -1,6 +1,6 @@
 // app/controllers/usuarios.controller.js
 import bcrypt from "bcryptjs";
-import Usuario from "../models/usuarios.model.js";
+import Usuario from '../models/usuarios.model.js';
 import { Op } from "sequelize";
 
 const SALT_ROUNDS = 10;
